@@ -3,85 +3,221 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GEOMETRY GAMES</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-  margin: 0;
-  background: #10131d;
-  color: white;
-  font-family: Arial, sans-serif;
+    background: #0b0e17;
+    color: #f5f7ff;
+    font-family: Arial, sans-serif;
 }
 
 header {
-  padding: 24px;
-  text-align: center;
-  background: #191f30;
-  border-bottom: 1px solid #30394e;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 9%;
+    background: #101522;
+    border-bottom: 1px solid #252d40;
 }
 
-main {
-  max-width: 760px;
-  margin: 50px auto;
-  padding: 20px;
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #aab4c9;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #65a7ff;
 }
 
 .hero {
-  text-align: center;
-  padding: 45px 20px;
-  background: linear-gradient(135deg,#252d52,#18243b);
-  border-radius: 18px;
+    text-align: center;
+    padding: 110px 20px 95px;
+    background:
+        radial-gradient(ellipse at top, #263c68 0%, transparent 65%),
+        #0b0e17;
 }
 
-h1 { letter-spacing: 2px; }
-
-.modes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin: 25px 0;
+.tag {
+    color: #70b4ff;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
 }
 
-.mode {
-  background: #20283a;
-  padding: 22px;
-  border-radius: 12px;
-  text-align: center;
+.hero h1 {
+    font-size: clamp(38px, 7vw, 68px);
+    margin: 22px 0;
+    letter-spacing: 3px;
+}
+
+.hero p {
+    color: #aeb8cc;
+    line-height: 1.8;
 }
 
 .download {
-  display: block;
-  padding: 17px;
-  background: #3978f6;
-  border-radius: 12px;
-  color: white;
-  text-decoration: none;
-  text-align: center;
-  font-weight: bold;
+    display: inline-block;
+    margin-top: 32px;
+    padding: 17px 38px;
+    background: #397df5;
+    border-radius: 9px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
 }
 
 .download:hover {
-  background: #235bd0;
+    background: #5b98ff;
+    transform: translateY(-3px);
 }
 
-.history {
-  margin-top: 35px;
-  padding: 22px;
-  background: #1b2231;
-  border-radius: 12px;
-  line-height: 2;
+section.content {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 24px;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.section-desc {
+    color: #8996ad;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #171e2d;
+    border: 1px solid #29354b;
+    border-radius: 12px;
+    transition: 0.25s;
+}
+
+.gallery img:hover {
+    transform: scale(1.015);
+    border-color: #579aff;
+}
+
+.gallery img:first-child {
+    grid-column: span 2;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.feature {
+    padding: 25px;
+    background: #141b2a;
+    border: 1px solid #28344a;
+    border-radius: 12px;
+}
+
+.feature h3 {
+    margin-bottom: 12px;
+    color: #79b4ff;
+}
+
+.feature p {
+    color: #aab4c9;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.update {
+    background: #141b2a;
+    border: 1px solid #28344a;
+    border-radius: 12px;
+    padding: 25px;
+    line-height: 2;
+    color: #b7c2d7;
+}
+
+.update strong {
+    color: #79b4ff;
+}
+
+.bottom {
+    text-align: center;
+    padding: 65px 20px;
+    background: #111827;
+}
+
+.bottom h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.bottom p {
+    color: #9ca9bf;
 }
 
 footer {
-  text-align: center;
-  padding: 30px;
-  color: #8993a8;
+    text-align: center;
+    padding: 25px;
+    color: #69758b;
+    font-size: 12px;
+    border-top: 1px solid #252d40;
 }
 
-@media(max-width:500px) {
-  .modes { grid-template-columns: 1fr; }
+@media(max-width: 650px) {
+    header {
+        padding: 0 5%;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+
+    .gallery,
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery img:first-child {
+        grid-column: span 1;
+    }
+
+    .hero {
+        padding: 85px 18px;
+    }
 }
 </style>
 </head>
@@ -89,43 +225,92 @@ footer {
 <body>
 
 <header>
-  <h2>GEOMETRY GAMES</h2>
+    <div class="logo">GEOMETRY GAMES</div>
+
+    <nav>
+        <a href="#screenshots">스크린샷</a>
+        <a href="#features">특징</a>
+        <a href="#updates">업데이트</a>
+    </nav>
 </header>
 
-<main>
+<div class="hero">
+    <div class="tag">PC GAME PROJECT</div>
 
-  <section class="hero">
     <h1>GEOMETRY GAMES</h1>
-    <p>두 가지 모드를 즐길 수 있는 나만의 게임</p>
-    <p>WINDOWS PC GAME</p>
-  </section>
 
-  <section class="modes">
-    <div class="mode">
-      <h3>MODE 01</h3>
-      <p>첫 번째 게임 모드</p>
+    <p>
+        직접 만들고, 직접 플레이하는 나만의 게임.<br>
+        지금 GEOMETRY GAMES를 만나보세요.
+    </p>
+
+    <a class="download"
+       href="https://github.com/26julius0103-spec/Geometry_Games_Download_Page/releases/latest/download/GeometryGames.exe">
+       ⬇ 게임 다운로드
+    </a>
+</div>
+
+<section class="content" id="screenshots">
+    <h2 class="section-title">SCREENSHOTS</h2>
+    <p class="section-desc">
+        GEOMETRY GAMES의 실제 플레이 화면을 확인해 보세요.
+    </p>
+
+    <div class="gallery">
+        <img src="images/screenshot-1.png" alt="게임 플레이 화면 1">
+        <img src="images/screenshot-2.png" alt="게임 플레이 화면 2">
+        <img src="images/screenshot-3.png" alt="게임 플레이 화면 3">
+        <img src="images/screenshot-4.png" alt="게임 플레이 화면 4">
+        <img src="images/screenshot-5.png" alt="게임 플레이 화면 5">
     </div>
+</section>
 
-    <div class="mode">
-      <h3>MODE 02</h3>
-      <p>두 번째 게임 모드</p>
+<section class="content" id="features">
+    <h2 class="section-title">GAME FEATURES</h2>
+    <p class="section-desc">
+        하나의 게임 안에서 다양한 플레이를 경험하세요.
+    </p>
+
+    <div class="features">
+        <div class="feature">
+            <h3>다양한 플레이</h3>
+            <p>서로 다른 방식의 게임 플레이를 즐길 수 있습니다.</p>
+        </div>
+
+        <div class="feature">
+            <h3>직접 만든 게임</h3>
+            <p>직접 개발하고 제작한 GEOMETRY GAMES 프로젝트입니다.</p>
+        </div>
+
+        <div class="feature">
+            <h3>지속적인 업데이트</h3>
+            <p>새로운 기능과 개선 사항을 업데이트 기록으로 확인하세요.</p>
+        </div>
     </div>
-  </section>
+</section>
 
-  <a class="download"
-  href="https://github.com/깃허브아이디/geometry-games/releases/latest/download/GeometryGames.exe">
-    ⬇ GAME DOWNLOAD
-  </a>
+<section class="content" id="updates">
+    <h2 class="section-title">UPDATE HISTORY</h2>
+    <p class="section-desc">게임의 업데이트 소식을 확인하세요.</p>
 
-  <section class="history">
-    <h3>UPDATE HISTORY</h3>
-    <p>v1.0 - 최초 출시</p>
-  </section>
+    <div class="update">
+        <p><strong>v1.0</strong> — GEOMETRY GAMES 최초 공개</p>
+        <p><strong>Coming Soon</strong> — 다음 업데이트 준비 중</p>
+    </div>
+</section>
 
-</main>
+<div class="bottom">
+    <h2>READY TO PLAY?</h2>
+    <p>GEOMETRY GAMES를 지금 만나보세요.</p>
+
+    <a class="download"
+       href="https://github.com/26julius0103-spec/Geometry_Games_Download_Page/releases/latest/download/GeometryGames.exe">
+       게임 다운로드
+    </a>
+</div>
 
 <footer>
-  GEOMETRY GAMES © 2026
+    GEOMETRY GAMES © 2026
 </footer>
 
 </body>
