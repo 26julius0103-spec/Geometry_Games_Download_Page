@@ -4,332 +4,229 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d19">
-<meta name="description" content="GEOMETRY GAMES 공식 게임 다운로드 페이지">
-<title>GEOMETRY GAMES | Official</title>
-
+<title>GEOMETRY GAMES</title>
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    background: #080d19;
-    color: #f4f7ff;
-    font-family: Arial, sans-serif;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
+  font-family: Arial, sans-serif;
+  background: #080d1b;
+  color: #fff;
+  line-height: 1.6;
 }
 
 header {
-    height: 76px;
-    padding: 0 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #0d1423;
-    border-bottom: 1px solid #25334b;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1d2942;
 }
 
 .logo {
-    font-size: 21px;
-    font-weight: 900;
-    letter-spacing: 2px;
-}
-
-.logo span {
-    color: #5aa6ff;
-}
-
-nav {
-    display: flex;
-    gap: 28px;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #60a5fa;
 }
 
 nav a {
-    color: #aab8d0;
-    font-size: 14px;
-    transition: .2s;
+  color: #cbd5e1;
+  text-decoration: none;
+  margin-left: 24px;
+  font-size: 14px;
 }
 
 nav a:hover {
-    color: #64adff;
+  color: #60a5fa;
 }
-
-/* HERO */
 
 .hero {
-    min-height: 580px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 80px 20px;
-    background:
-        radial-gradient(ellipse at 50% 0%, #1b467d 0%, transparent 65%),
-        #080d19;
+  min-height: 520px;
+  padding: 110px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 75% 40%, #163c76 0%, transparent 45%),
+    linear-gradient(135deg, #0c1428, #080d1b);
 }
 
-.eyebrow {
-    color: #65adff;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 5px;
+.tag {
+  color: #60a5fa;
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 13px;
 }
 
 .hero h1 {
-    font-size: clamp(40px, 8vw, 82px);
-    letter-spacing: 3px;
-    margin: 25px 0;
-    text-shadow: 0 0 35px #287cff55;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.1;
+  margin: 18px 0;
+  font-weight: 900;
 }
 
 .hero p {
-    color: #aebbd1;
-    line-height: 1.9;
+  color: #aab8ce;
+  max-width: 540px;
+  margin-bottom: 30px;
 }
 
 .download {
-    display: inline-block;
-    margin-top: 32px;
-    padding: 17px 40px;
-    background: linear-gradient(135deg, #2878ff, #58adff);
-    border-radius: 9px;
-    font-weight: bold;
-    color: white;
-    box-shadow: 0 8px 30px #2878ff44;
-    transition: .25s;
+  display: inline-block;
+  width: fit-content;
+  padding: 15px 30px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px #2563eb55;
+  transition: 0.2s;
 }
 
 .download:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 35px #2878ff77;
+  background: #3b82f6;
+  transform: translateY(-3px);
 }
 
-/* SECTIONS */
-
-.content {
-    max-width: 1150px;
-    margin: auto;
-    padding: 85px 25px;
+section {
+  padding: 80px 8%;
 }
 
 .section-title {
-    font-size: 32px;
-    margin: 12px 0;
+  font-size: 30px;
+  margin-bottom: 12px;
 }
 
 .section-desc {
-    color: #91a1bb;
-    line-height: 1.8;
-    margin-bottom: 35px;
+  color: #94a3b8;
+  margin-bottom: 35px;
 }
 
-/* GALLERY */
-
 .gallery {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
 }
 
 .gallery img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    display: block;
-    border-radius: 12px;
-    border: 1px solid #293b58;
-    background: #131d30;
-    cursor: pointer;
-    transition: .25s;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #263650;
+  cursor: pointer;
+  transition: 0.25s;
 }
 
 .gallery img:hover {
-    transform: translateY(-5px);
-    border-color: #60aaff;
+  transform: translateY(-5px);
+  border-color: #60a5fa;
 }
-
-.gallery img:first-child {
-    grid-column: span 2;
-}
-
-/* FEATURES */
 
 .features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
 }
 
 .feature {
-    padding: 28px;
-    background: linear-gradient(145deg, #17243a, #101a2b);
-    border: 1px solid #293b58;
-    border-radius: 13px;
-    transition: .25s;
-}
-
-.feature:hover {
-    transform: translateY(-5px);
-    border-color: #559cff;
-}
-
-.feature small {
-    color: #65adff;
-    letter-spacing: 2px;
+  background: #111c32;
+  padding: 28px;
+  border: 1px solid #263650;
+  border-radius: 12px;
 }
 
 .feature h3 {
-    margin: 18px 0 12px;
+  color: #60a5fa;
+  margin-bottom: 10px;
 }
 
 .feature p {
-    color: #a4b2c8;
-    font-size: 14px;
-    line-height: 1.8;
+  color: #aab8ce;
+  font-size: 14px;
 }
-
-/* UPDATES */
 
 .update {
-    padding: 25px;
-    background: #121d30;
-    border: 1px solid #293b58;
-    border-radius: 12px;
+  background: #111c32;
+  padding: 25px;
+  border-left: 3px solid #3b82f6;
+  border-radius: 8px;
+  max-width: 650px;
 }
 
-.update-item {
-    padding: 16px 0;
-    border-bottom: 1px solid #293b58;
-    color: #b4c1d5;
-    line-height: 1.7;
+.update small {
+  color: #60a5fa;
 }
 
-.update-item:last-child {
-    border-bottom: none;
+.update h3 {
+  margin: 8px 0;
 }
 
-.version {
-    color: #65adff;
-    font-weight: bold;
-    margin-right: 12px;
+.update p {
+  color: #aab8ce;
 }
 
-/* DOWNLOAD AREA */
-
-.bottom {
-    text-align: center;
-    padding: 90px 20px;
-    background:
-        radial-gradient(ellipse at center, #173968, transparent 70%),
-        #0c1423;
-    border-top: 1px solid #263750;
+.final-download {
+  text-align: center;
+  background: linear-gradient(135deg, #102448, #0b1428);
+  padding: 75px 20px;
 }
 
-.bottom h2 {
-    font-size: 32px;
-    margin: 18px 0;
+.final-download p {
+  color: #aab8ce;
+  margin: 12px 0 25px;
 }
-
-.bottom p {
-    color: #aab8ce;
-    line-height: 1.8;
-}
-
-/* FOOTER */
 
 footer {
-    text-align: center;
-    padding: 28px;
-    border-top: 1px solid #25334b;
-    color: #72819a;
-    font-size: 12px;
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+  border-top: 1px solid #1d2942;
+  font-size: 13px;
 }
 
-/* IMAGE POPUP */
-
-.viewer {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: #000e;
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000e;
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  cursor: pointer;
 }
 
-.viewer.active {
-    display: flex;
+#lightbox img {
+  max-width: 95%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 10px;
 }
 
-.viewer img {
-    max-width: 95%;
-    max-height: 90vh;
-    border-radius: 12px;
-}
+@media(max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
 
-.viewer button {
-    position: absolute;
-    top: 18px;
-    right: 28px;
-    border: none;
-    background: none;
-    color: white;
-    font-size: 42px;
-    cursor: pointer;
-}
+  nav a {
+    margin: 0 8px;
+  }
 
-/* MOBILE */
+  .hero {
+    padding: 80px 7%;
+  }
 
-@media(max-width: 700px) {
-    header {
-        padding: 0 5%;
-    }
-
-    .logo {
-        font-size: 15px;
-    }
-
-    nav {
-        gap: 12px;
-    }
-
-    nav a {
-        font-size: 11px;
-    }
-
-    .hero {
-        min-height: 480px;
-    }
-
-    .content {
-        padding: 65px 20px;
-    }
-
-    .gallery,
-    .features {
-        grid-template-columns: 1fr;
-    }
-
-    .gallery img:first-child {
-        grid-column: span 1;
-    }
-
-    .section-title {
-        font-size: 27px;
-    }
+  section {
+    padding: 60px 7%;
+  }
 }
 </style>
 </head>
@@ -337,149 +234,106 @@ footer {
 <body>
 
 <header>
-    <div class="logo">GEOMETRY <span>GAMES</span></div>
-
-    <nav>
-        <a href="#screenshots">플레이</a>
-        <a href="#features">특징</a>
-        <a href="#updates">업데이트</a>
-    </nav>
+  <div class="logo">GEOMETRY GAMES</div>
+  <nav>
+    <a href="#about">소개</a>
+    <a href="#gallery">플레이</a>
+    <a href="#updates">업데이트</a>
+    <a href="#download">다운로드</a>
+  </nav>
 </header>
 
 <main>
-
-<section class="hero">
-    <div class="eyebrow">OFFICIAL PC GAME</div>
-
-    <h1>GEOMETRY GAMES</h1>
-
+  <div class="hero">
+    <div class="tag">GEOMETRY GAMES</div>
+    <h1>ENTER THE<br>GEOMETRY.</h1>
     <p>
-        직접 만들고, 직접 플레이하는 나만의 게임.<br>
-        지금 GEOMETRY GAMES를 만나보세요.
+      새로운 도전과 재미를 경험해 보세요.
+      지금 바로 GEOMETRY GAMES를 플레이해 보세요!
     </p>
-
     <a class="download"
-       href="https://github.com/26julius0103-spec/Geometry_Games_Download_Page/releases/latest/download/GEOMETRY%20GAMES.exe">
-       ↓ 게임 다운로드
+       href="https://github.com/26julius0103-spec/Geometry_Games_Download_Page/releases/latest/download/GEOMETRY.GAMES.exe">
+       게임 다운로드 ↓
     </a>
-</section>
+  </div>
 
-<section class="content" id="screenshots">
-    <div class="eyebrow">GAMEPLAY</div>
-    <h2 class="section-title">게임 플레이</h2>
+  <section id="about">
+    <h2 class="section-title">ABOUT THE GAME</h2>
     <p class="section-desc">
-        GEOMETRY GAMES의 실제 플레이 화면입니다.
-        사진을 누르면 크게 볼 수 있습니다.
-    </p>
-
-    <div class="gallery">
-        <img src="images/스크린샷%202026-12-16%20120112.png" alt="플레이 화면 1">
-        <img src="images/스크린샷%202026-12-16%20120225.png" alt="플레이 화면 2">
-        <img src="images/스크린샷%202026-12-16%20120239.png" alt="플레이 화면 3">
-        <img src="images/스크린샷%202026-12-16%20120424.png" alt="플레이 화면 4">
-        <img src="images/스크린샷%202026-12-16%20120645.png" alt="플레이 화면 5">
-    </div>
-</section>
-
-<section class="content" id="features">
-    <div class="eyebrow">FEATURES</div>
-    <h2 class="section-title">게임의 특징</h2>
-    <p class="section-desc">
-        GEOMETRY GAMES의 주요 특징을 확인하세요.
+      GEOMETRY GAMES를 소개합니다.
     </p>
 
     <div class="features">
-        <div class="feature">
-            <small>01 / GAMEPLAY</small>
-            <h3>다양한 플레이</h3>
-            <p>하나의 게임 안에서 서로 다른 방식의 플레이를 즐길 수 있습니다.</p>
-        </div>
+      <div class="feature">
+        <h3>GAMEPLAY</h3>
+        <p>직접 플레이하며 게임의 재미를 경험해 보세요.</p>
+      </div>
 
-        <div class="feature">
-            <small>02 / PROJECT</small>
-            <h3>직접 만든 게임</h3>
-            <p>직접 개발하고 제작한 GEOMETRY GAMES 프로젝트입니다.</p>
-        </div>
+      <div class="feature">
+        <h3>CHALLENGE</h3>
+        <p>다양한 상황에 도전하고 실력을 키워 보세요.</p>
+      </div>
 
-        <div class="feature">
-            <small>03 / UPDATE</small>
-            <h3>지속적인 발전</h3>
-            <p>새로운 기능과 개선 사항을 통해 게임을 발전시켜 나갑니다.</p>
-        </div>
+      <div class="feature">
+        <h3>UPDATES</h3>
+        <p>새로운 업데이트와 개선 사항을 확인하세요.</p>
+      </div>
     </div>
-</section>
+  </section>
 
-<section class="content" id="updates">
-    <div class="eyebrow">UPDATE HISTORY</div>
-    <h2 class="section-title">업데이트 기록</h2>
-    <p class="section-desc">게임의 새로운 소식을 확인하세요.</p>
+  <section id="gallery">
+    <h2 class="section-title">GAME SCREENSHOTS</h2>
+    <p class="section-desc">
+      실제 게임 플레이 화면을 확인해 보세요.
+      사진을 누르면 크게 볼 수 있습니다.
+    </p>
+
+    <div class="gallery">
+      <img src="images/스크린샷%202026-12-16%20120112.png" alt="게임 플레이 화면 1">
+      <img src="images/스크린샷%202026-12-16%20120225.png" alt="게임 플레이 화면 2">
+      <img src="images/스크린샷%202026-12-16%20120239.png" alt="게임 플레이 화면 3">
+      <img src="images/스크린샷%202026-12-16%20120424.png" alt="게임 플레이 화면 4">
+      <img src="images/스크린샷%202026-12-16%20120645.png" alt="게임 플레이 화면 5">
+    </div>
+  </section>
+
+  <section id="updates">
+    <h2 class="section-title">UPDATE HISTORY</h2>
+    <p class="section-desc">
+      GEOMETRY GAMES의 업데이트 기록입니다.
+    </p>
 
     <div class="update">
-        <div class="update-item">
-            <span class="version">v1.0.0</span>
-            GEOMETRY GAMES 최초 공개
-        </div>
-
-        <div class="update-item">
-            <span class="version">NEXT</span>
-            다음 업데이트 준비 중
-        </div>
+      <small>VERSION 1.0.0</small>
+      <h3>GEOMETRY GAMES 최초 공개</h3>
+      <p>게임 홈페이지 공개 및 첫 번째 버전 배포.</p>
     </div>
-</section>
+  </section>
 
-<section class="bottom">
-    <div class="eyebrow">READY TO PLAY?</div>
-    <h2>게임을 시작할 준비가 됐나요?</h2>
-    <p>지금 GEOMETRY GAMES를 만나보세요.</p>
-
+  <div class="final-download" id="download">
+    <h2>READY TO PLAY?</h2>
+    <p>지금 바로 GEOMETRY GAMES를 시작하세요.</p>
     <a class="download"
-       href="https://github.com/26julius0103-spec/Geometry_Games_Download_Page/releases/latest/download/GEOMETRY%20GAMES.exe">
-       ↓ GEOMETRY GAMES 다운로드
+       href="https://github.com/26julius0103-spec/Geometry_Games_Download_Page/releases/latest/download/GEOMETRY.GAMES.exe">
+       DOWNLOAD GAME ↓
     </a>
-</section>
-
+  </div>
 </main>
 
 <footer>
-    GEOMETRY GAMES © 2026
+  © 2026 GEOMETRY GAMES. All Rights Reserved.
 </footer>
 
-<div class="viewer" id="viewer">
-    <button id="closeViewer" aria-label="닫기">×</button>
-    <img id="viewerImage" src="" alt="확대된 게임 화면">
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-image" src="" alt="확대된 게임 화면">
 </div>
 
 <script>
-const images = document.querySelectorAll(".gallery img");
-const viewer = document.getElementById("viewer");
-const viewerImage = document.getElementById("viewerImage");
-const closeButton = document.getElementById("closeViewer");
-
-images.forEach(image => {
-    image.addEventListener("click", () => {
-        viewerImage.src = image.src;
-        viewer.classList.add("active");
-    });
-
-    image.addEventListener("error", () => {
-        image.style.borderColor = "#ff6262";
-        image.alt = "이미지를 찾을 수 없습니다: " + image.alt;
-    });
-});
-
-function closeViewer() {
-    viewer.classList.remove("active");
-    viewerImage.src = "";
-}
-
-closeButton.addEventListener("click", closeViewer);
-
-viewer.addEventListener("click", event => {
-    if (event.target === viewer) closeViewer();
-});
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeViewer();
+document.querySelectorAll(".gallery img").forEach(img => {
+  img.addEventListener("click", () => {
+    document.getElementById("lightbox-image").src = img.src;
+    document.getElementById("lightbox").style.display = "flex";
+  });
 });
 </script>
 
