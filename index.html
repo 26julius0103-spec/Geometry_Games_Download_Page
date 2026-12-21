@@ -1,415 +1,300 @@
-
+<!doctype html>
+<html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GEOMETRY GAMES</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="GEOMETRY GAMES Windows 공식 다운로드. 로그라이크 서바이벌과 최대 4인 온라인 Warfare RTS를 즐겨 보세요.">
+<title>GEOMETRY GAMES — Windows 다운로드</title>
 <style>
-:root {
-  --bg: #080d19;
-  --panel: #111c30;
-  --blue: #3987ff;
-  --text: #f5f8ff;
-  --muted: #9aabc4;
+:root{--ink:#171c26;--paper:#f8f7f0;--orange:#ff612d;--muted:#505966;--line:#c9cbc5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1762ff;outline-offset:5px}
+h1,h2,h3,p,figure{margin:0}
+.wrap{width:min(1180px,89%);margin:auto}
+.row,nav,.logo,.btn,.eyebrow,.arrows{display:flex;align-items:center}
+.row{justify-content:space-between;gap:20px}
+header{border-bottom:2px solid var(--ink)}
+header .row{height:82px}
+.logo{gap:11px;font:900 20px/1 "Segoe UI",Arial,sans-serif;letter-spacing:-1px}
+.logo svg{width:40px;height:40px}
+nav{gap:40px;font-size:15px;font-weight:700}
+nav a:hover,.link:hover{color:#b53509;text-decoration:underline;text-underline-offset:5px}
+.btn{justify-content:center;gap:12px;border:2px solid var(--ink);border-radius:9px;background:var(--orange);color:#10151d;box-shadow:4px 4px 0 var(--ink);padding:16px 24px;font-size:18px;font-weight:800;line-height:1.45;width:fit-content;transition:.15s}
+.btn:hover,.arrows button:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn svg,.arrows svg{width:22px;height:22px}
+.btn .end{margin-left:14px}
+header .btn{background:var(--ink);color:white;box-shadow:none;font-size:14px;padding:11px 20px}
+header .btn:hover{background:#323e51}
+.hero{overflow:hidden;border-bottom:2px solid var(--ink);background-image:linear-gradient(90deg,#f8f7f0 9%,transparent 78%),linear-gradient(#1b293710 1px,transparent 1px),linear-gradient(90deg,#1b293710 1px,transparent 1px);background-size:auto,44px 44px,44px 44px}
+.hero .wrap{display:grid;grid-template-columns:48% 52%;align-items:center;min-height:clamp(555px,45vw,660px);position:relative}
+.copy{z-index:1;padding:68px 0}
+.eyebrow,.mono{font:700 13px/1.4 Consolas,"Courier New",monospace;letter-spacing:1.3px}
+.eyebrow{gap:12px}
+.eyebrow:before{content:"";width:31px;height:9px;background:repeating-linear-gradient(115deg,var(--orange) 0 5px,transparent 5px 8px)}
+h1{font:100 clamp(80px,8.05vw,111px)/.93 Impact,"Arial Narrow","Arial Black",sans-serif;letter-spacing:.014em;transform:skew(-7deg);margin:25px 0 24px 3px;-webkit-text-stroke:1.6px}
+h1 b{display:inline-block;white-space:nowrap;font-weight:inherit;transform-origin:left center}h1 span{color:var(--orange);-webkit-text-stroke:2px var(--ink);text-shadow:3px 4px var(--ink)}
+.talk{font-size:clamp(16px,1.33vw,19px);font-weight:600;letter-spacing:-.5px;color:#37414d}
+.actions{display:flex;gap:24px;align-items:center;margin:32px 0 16px}
+.link{font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.meta{font-size:13px;color:var(--muted)}
+.art{width:117%;margin-left:-10%;display:block;overflow:visible}
+.block{padding:76px 0}
+h2{font-size:clamp(30px,3vw,43px);line-height:1.3;letter-spacing:-1.8px;margin:10px 0 30px;font-weight:900}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.card{border:2px solid;border-radius:15px;box-shadow:4px 5px var(--ink);padding:30px 34px 32px;position:relative;overflow:hidden;background:#c7eddb}
+.card+article{background:#c1dcff}
+.card h3{font:normal clamp(34px,3.2vw,48px)/1.1 Impact,"Arial Narrow",sans-serif;margin:19px 0 15px;letter-spacing:.2px}
+.card h3{width:fit-content;white-space:nowrap;transform-origin:left center}.card p{max-width:72%;font-weight:600;font-size:15px}
+.card svg{position:absolute;width:30%;right:1%;top:15%}
+.card .link{margin-top:26px;border-bottom:1.5px solid}
+.dark{background:var(--ink);color:var(--paper)}
+.arrows{gap:10px}
+.arrows button,.close{display:grid;place-items:center;border-radius:50%;border:1px solid #8994a8;background:none;width:42px;height:42px}
+.arrows button:hover,.close:hover{color:var(--ink);background:var(--paper);box-shadow:none}
+.arrows button:first-of-type{transform:rotate(180deg)}
+.counter{margin-right:14px;font:16px Consolas,monospace}
+.gallery{display:grid;grid-template-columns:2.2fr 1fr;gap:24px}
+.frame{width:100%;padding:0;border:1px solid #626878;display:block;background:black;position:relative;overflow:hidden;border-radius:10px;cursor:zoom-in}
+.frame img,.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.frame img{aspect-ratio:16/9}
+.frame span{position:absolute;bottom:15px;right:15px;padding:5px 12px;border:1px solid #ffffff80;border-radius:6px;background:#101624d9;font-size:13px}
+.thumbs{display:flex;flex-direction:column;gap:6px;justify-content:space-between}
+.thumb{border:1px solid transparent;display:flex;align-items:center;text-align:left;background:none;color:#dbe1eb;gap:14px;font-weight:600;padding:8px;border-radius:8px}
+.thumb img{width:32%;aspect-ratio:16/9;border-radius:4px}
+.thumb[aria-pressed=true]{background:#303846;border-color:#ff8259;color:white}
+.thumb:hover{background:#29313c}
+dialog{padding:0;border:0;background:var(--ink);color:white;max-width:96vw;max-height:96vh;border-radius:10px}
+dialog::backdrop{background:#0d1019e8}
+dialog img{display:block;max-width:94vw;max-height:77vh;margin:auto}
+dialog .row{padding:12px 18px}
+body:has(dialog[open]){overflow:hidden}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:7%}
+details{border-top:1px solid var(--line);padding:16px 0}
+summary{list-style:none;cursor:pointer;font-weight:700;display:flex;align-items:center;gap:16px}
+summary::after{content:"+";margin-left:auto;font-size:22px}
+details[open] summary::after{content:"−"}
+details p,li{color:var(--muted);font-size:15px}
+details p{margin-top:10px}
+summary b{font:700 14px Consolas,monospace;background:#e6e6dd;padding:6px 10px;border-radius:5px}
+ul{padding-left:21px;margin-bottom:5px}
+.band{border-block:2px solid;background:#ffce56;padding:46px 0}
+.band h2{margin:0 0 5px}
+.band .btn{background:white}
+footer{padding:30px 0}
+@media(max-width:1000px){
+nav{gap:20px}.hero .wrap{min-height:0}.actions{flex-wrap:wrap;gap:16px}.actions .btn{font-size:16px;padding:14px 17px}
+.art{width:114%;margin-left:-6%}.copy{padding:52px 0}h1{font-size:8.6vw}
+.card{padding:24px}.card p{max-width:100%}.card svg{width:23%;top:6%}
+.gallery{grid-template-columns:1fr}.thumb span{display:none}.thumbs{flex-direction:row}.thumb{padding:3px}.thumb img{width:100%}
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@media(max-width:760px){
+header .row{height:auto;flex-wrap:wrap;gap:0;padding:14px 0 10px}.logo{font-size:16px;gap:7px}.logo svg{width:31px;height:31px}header .btn{padding:8px 12px;font-size:13px;gap:6px}
+nav{order:3;width:100%;justify-content:space-between;margin-top:14px;font-size:13px;gap:6px}
+.hero .wrap,.cards,.bottom{grid-template-columns:1fr}.hero .wrap{text-align:center}.hero .eyebrow,.actions{justify-content:center}
+.copy{padding:40px 0 0}.art{width:105%;max-width:530px;margin:0 auto 10px;justify-self:center}
+h1 b{transform-origin:center}h1{font-size:min(17vw,100px);margin:18px 0 20px}.talk{font-size:15px}.actions{margin:22px 0 13px}
+.block{padding:46px 0}.bottom{gap:36px}.band .row,footer .row{flex-direction:column;text-align:center}
+.gallery{gap:10px}.thumbs{gap:2px}.thumb{padding:2px;min-width:0}.counter{display:none}
+.arrows button,.close{width:35px;height:35px}.card svg{max-width:105px}.card p{font-size:14px}.eyebrow,.mono{font-size:12px}
+summary{font-size:15px;gap:10px}dialog .row{font-size:13px;gap:8px}.frame span{bottom:6px;right:6px}
 }
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-}
-
-header {
-  height: 76px;
-  padding: 0 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #1d2a40;
-  background: #080d19;
-}
-
-.logo {
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: #69a9ff;
-}
-
-nav {
-  display: flex;
-  gap: 28px;
-}
-
-nav a {
-  color: #bdc9dc;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: white;
-}
-
-.hero {
-  min-height: 580px;
-  padding: 100px 10%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background:
-    radial-gradient(circle at 80% 40%, #174b91 0%, transparent 32%),
-    linear-gradient(120deg, #0d172c, #080d19);
-}
-
-.eyebrow {
-  color: #69a9ff;
-  letter-spacing: 4px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.hero h1 {
-  font-size: clamp(48px, 8vw, 88px);
-  font-weight: 900;
-  line-height: 1.02;
-  margin: 22px 0;
-}
-
-.hero p {
-  color: var(--muted);
-  font-size: 17px;
-  max-width: 520px;
-  line-height: 1.8;
-  margin-bottom: 32px;
-}
-
-.button {
-  display: inline-block;
-  width: fit-content;
-  background: var(--blue);
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  padding: 16px 30px;
-  border-radius: 9px;
-  transition: .2s;
-  box-shadow: 0 8px 28px #3987ff44;
-}
-
-.button:hover {
-  background: #65a2ff;
-  transform: translateY(-3px);
-}
-
-section {
-  padding: 90px 10%;
-}
-
-.section-label {
-  color: var(--blue);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
-
-.section-title {
-  font-size: 34px;
-  margin: 12px 0;
-}
-
-.section-description {
-  color: var(--muted);
-  margin-bottom: 38px;
-  line-height: 1.8;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-}
-
-.feature {
-  padding: 30px;
-  background: var(--panel);
-  border: 1px solid #233550;
-  border-radius: 14px;
-  transition: .25s;
-}
-
-.feature:hover {
-  transform: translateY(-5px);
-  border-color: var(--blue);
-}
-
-.feature .number {
-  color: #69a9ff;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.feature h3 {
-  margin: 15px 0 10px;
-  font-size: 20px;
-}
-
-.feature p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-}
-
-.gallery img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: 13px;
-  border: 1px solid #293a56;
-  cursor: pointer;
-  transition: .25s;
-}
-
-.gallery img:hover {
-  transform: scale(1.025);
-  border-color: var(--blue);
-}
-
-.update-card {
-  max-width: 700px;
-  padding: 28px;
-  background: var(--panel);
-  border: 1px solid #293a56;
-  border-left: 4px solid var(--blue);
-  border-radius: 12px;
-}
-
-.update-version {
-  color: #69a9ff;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.update-card h3 {
-  margin: 10px 0;
-}
-
-.update-card p {
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-.download-section {
-  text-align: center;
-  background:
-    radial-gradient(circle at center, #163d70 0%, transparent 65%);
-}
-
-.download-section .button {
-  margin-top: 20px;
-}
-
-.download-section p {
-  color: var(--muted);
-  margin-top: 15px;
-}
-
-footer {
-  padding: 30px 10%;
-  border-top: 1px solid #1d2a40;
-  color: #71829c;
-  font-size: 13px;
-  text-align: center;
-}
-
-#lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: #000e;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-#lightbox img {
-  max-width: 95%;
-  max-height: 90vh;
-  object-fit: contain;
-  border-radius: 12px;
-}
-
-@media(max-width: 650px) {
-  header {
-    height: auto;
-    padding: 22px 6%;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  nav {
-    gap: 16px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .hero {
-    padding: 85px 7%;
-  }
-
-  section {
-    padding: 65px 7%;
-  }
-
-  .section-title {
-    font-size: 28px;
-  }
-}
+@media(max-width:400px){.card h3{font-size:28px}.logo{font-size:14px}.actions{flex-direction:column}.talk{font-size:14px}.card svg{width:21%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
-
-<body>
-
-<header>
-  <div class="logo">GEOMETRY GAMES</div>
-  <nav>
-    <a href="#about">소개</a>
-    <a href="#gallery">플레이</a>
-    <a href="#updates">업데이트</a>
-    <a href="#download">다운로드</a>
-  </nav>
-</header>
-
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 40 40"><path fill="#ff612d" stroke="#171c26" stroke-width="2.5" stroke-linejoin="round" d="M20 2 38 12 20 22 2 12Z"/><path fill="#171c26" d="M1 15 18 25V39L1 29ZM39 15 22 25V39L39 29Z"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 2V16M6 10l6 6 6-6M3 16v5h18v-5" stroke="currentColor" stroke-width="2.2" fill="none"/></symbol>
+<symbol id="win" viewBox="0 0 22 22"><path fill="currentColor" d="M1 1h9v9H1zM12 1h9v9h-9zM1 12h9v9H1zM12 12h9v9h-9z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+</defs></svg>
+<header><div class="wrap row">
+<a class="logo" href="#top"><svg><use href="#logo"/></svg>GEOMETRY GAMES</a>
+<nav aria-label="메인"><a href="#about">게임 모드</a><a href="#gallery">스크린샷</a><a href="#updates">업데이트</a><a href="#guide">플레이 가이드</a></nav>
+<a class="btn" href="#download">다운로드 <svg><use href="#dl"/></svg></a>
+</div></header>
 <main>
-
-<div class="hero">
-  <div class="eyebrow">A NEW GAMING EXPERIENCE</div>
-  <h1>GEOMETRY<br>GAMES.</h1>
-  <p>
-    새로운 도전과 재미가 기다리고 있습니다.
-    GEOMETRY GAMES의 세계를 직접 경험해 보세요.
-  </p>
-
-  <a class="button"
-     href="https://github.com/26julius0103-spec/Geometry_Games_Download_Page/releases/download/v1.0.0/GEOMETRY.GAMES.exe">
-     DOWNLOAD GAME ↓
-  </a>
+<section class="hero"><div class="wrap">
+<div class="copy">
+<div class="eyebrow">INDIE GAME &nbsp;/&nbsp; WINDOWS PC</div>
+<h1><b>GEOMETRY<br><span>GAMES</span></b></h1>
+<p class="talk">밀려오는 적을 돌파하거나, 나만의 제국을 건설하거나.<br>두 가지 전장을 하나의 게임에서 만나보세요.</p>
+<div class="actions"><a class="btn" href="https://github.com/26julius0103-spec/Geometry_Games_Download_Page/releases/latest/download/GEOMETRY.GAMES.exe"><svg><use href="#win"/></svg>Windows 다운로드<svg class="end"><use href="#dl"/></svg></a>
+<a class="link" href="#gallery">플레이 화면 보기 ↘</a></div>
+<div class="meta">Windows 64비트 &nbsp; · &nbsp; EXE &nbsp; · &nbsp; 싱글플레이 및 온라인 최대 4인</div>
 </div>
 
-<section id="about">
-  <div class="section-label">ABOUT</div>
-  <h2 class="section-title">게임 소개</h2>
-  <p class="section-description">
-    GEOMETRY GAMES만의 게임 플레이를 경험해 보세요.
-  </p>
-
-  <div class="features">
-    <div class="feature">
-      <div class="number">01 / GAMEPLAY</div>
-      <h3>다양한 플레이</h3>
-      <p>직접 조작하며 게임의 재미를 느껴보세요.</p>
-    </div>
-
-    <div class="feature">
-      <div class="number">02 / CHALLENGE</div>
-      <h3>새로운 도전</h3>
-      <p>게임 속 다양한 상황에 도전해 보세요.</p>
-    </div>
-
-    <div class="feature">
-      <div class="number">03 / EXPERIENCE</div>
-      <h3>나만의 경험</h3>
-      <p>GEOMETRY GAMES만의 특별한 경험을 만나보세요.</p>
-    </div>
-  </div>
-</section>
-
-<section id="gallery">
-  <div class="section-label">SCREENSHOTS</div>
-  <h2 class="section-title">게임 플레이</h2>
-  <p class="section-description">
-    실제 게임 화면을 확인해 보세요.
-    이미지를 누르면 크게 볼 수 있습니다.
-  </p>
-
-  <div class="gallery">
-    <img src="images/스크린샷%202026-12-16%20120112.png" alt="게임 화면 1">
-    <img src="images/스크린샷%202026-12-16%20120225.png" alt="게임 화면 2">
-    <img src="images/스크린샷%202026-12-16%20120239.png" alt="게임 화면 3">
-    <img src="images/스크린샷%202026-12-16%20120424.png" alt="게임 화면 4">
-    <img src="images/스크린샷%202026-12-16%20120645.png" alt="게임 화면 5">
-  </div>
-</section>
-
+<svg class="art" viewBox="0 0 700 565" role="img" aria-label="깃발이 펄럭이는 공중 성채 앞에서 붉은 적과 맞서는 파란 전투 구체" stroke="#171c26" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#232839" stroke="none"/></pattern>
+<pattern id="tiles" width="108" height="54" patternUnits="userSpaceOnUse"><path d="M0 27 54 0 108 27 54 54Z" fill="none" stroke="#387d5a" opacity=".34" stroke-width="1.8"/></pattern>
+<g id="cube"><path fill="#fff6d2" d="M0 -18 32 -2 0 14 -32 -2Z"/><path fill="#ff9955" d="M-32 -2 0 14V50L-32 34Z"/><path fill="#da502e" d="M32 -2 0 14V50L32 34Z"/></g>
+<g id="pine">
+<ellipse cx="8" cy="0" rx="26" ry="10" stroke="none" fill="#397950" opacity=".45"/>
+<path fill="#ab7951" d="M-6 0v-30H6V0L0 3Z"/>
+<path fill="#388961" d="M0-85 -29-27 1-13 29-27Z"/><path fill="#1b6251" stroke="none" d="M0-80 1-15 26-28Z"/>
+<path fill="#75ce78" d="M0-100 -23-51 0-39 23-51Z"/><path fill="#3a9964" stroke="none" d="M0-94 0-41 21-52Z"/><path stroke="#bff699" d="M-12-59 -5-76"/>
+</g>
+<g id="tower">
+<path fill="#fff9db" d="M-31-81 0-68 31-81V-8L0 7 -31-8Z"/>
+<path fill="#a7b2cf" d="M0-68 31-81V-8L0 7Z"/>
+<path fill="#d3d8e7" d="M-35-14 0 2 35-14V-3L0 14 -35-3Z"/>
+<path d="M-36-88 0-70 36-88V-75L0-57 -36-75Z" fill="#9cacc9"/>
+<path fill="#478aea" d="M-41-86 0-154 41-86 0-66Z"/>
+<path fill="#2853a0" d="M0-154 41-86 0-66Z"/>
+<path stroke="#9adfff" d="M-27-92 -10-121"/><path d="M-19-38v-12q5-10 9 2v14ZM11-35v-13q4-9 8-4v13Z" fill="#202736"/>
+<path stroke="#7d89a1" stroke-width="2" d="M9-21l8-4m0 6 8-4M-25-27l7 3"/>
+</g>
+<g id="flag"><path d="M0 0V-66"/><path fill="#ff612d" d="M0-62 Q20-73 39-61T85-55L68-39 82-20Q63-13 39-27T0-29Z"/><path fill="#ffe15e" stroke-width="2" d="M22-55 35-44 23-36 12-46Z"/><circle cy="-67" r="4" fill="#ffce56"/></g>
+<g id="enemy"><path fill="#ff5d45" d="M-24-8 -4-24 22-14 28 11 6 27 -21 15Z"/><path fill="#bd3143" d="M-21 15 6 27 28 11 22-14 11 7Z"/><path d="M-17-5 -7 2 -14 6ZM-1 1 9-5 7 5Z" fill="#171c26" stroke-width="2"/><path d="M-15-12 -6-18" stroke="#ffaf82"/></g>
+<g id="heroOrb"><circle r="37" fill="#2860c8"/><circle cx="-5" cy="-6" r="30" fill="#58c8ff" stroke="none"/><path d="M-22-13Q-17-24-6-25" stroke="white" stroke-width="6" fill="none"/><rect x="-6" y="-6" width="37" height="17" rx="8" fill="#1c283d"/><path d="M6 0v5M21 0v5" stroke="#fff" stroke-width="4"/></g>
+<g id="spark" fill="#ffdc5e"><path d="M0-17 5-4 17 0 5 4 0 17 -5 4 -17 0 -5-4Z"/></g>
+<g id="fort">
+<path fill="#e2e7f4" d="M-103-18V-109L0-158 103-109V-18L0 35Z"/>
+<use href="#tower" transform="translate(-6 -84) scale(1.2)"/>
+<use href="#flag" transform="translate(-6 -267)"/>
+<path fill="#fff8d9" d="M-100-14V-88L0-40V35Z"/>
+<path fill="#acb9d8" d="M100-14V-88L0-40V35Z"/>
+<path d="M-105-83 -105-105 -86-96V-85L-68-76V-87L-47-77V-66L-29-57V-68L0-54 29-68V-57L47-66V-77L68-87V-76L86-85V-96L105-105V-83L0-32Z" fill="#f9f1d9"/>
+<path d="M-69-1v-30q14-26 32 15V15Z" fill="#583f36"/><path d="M-62-22V-6M-53-19V0M-45-15V4" stroke="#bb7b53"/>
+<use href="#tower" transform="translate(-97 -14) scale(.87)"/><use href="#tower" transform="translate(94 -16) scale(.87)"/>
+<use href="#tower" transform="translate(0 37) scale(.78)"/>
+<path d="M36-12l11-5m-5 12 11-5m7-29 7-3" stroke-width="2" fill="none"/>
+</g>
+</defs>
+<path fill="#ffda63" stroke="none" d="M139 277A214 214 0 1 1 567 277Z"/>
+<path d="M145 270A214 214 0 0 1 548 181" fill="none" stroke-width="2" stroke-dasharray="4 10" transform="translate(-11 -13)"/>
+<g fill="#fffef7" stroke-width="2.7">
+<path d="M67 184h167q5-24-22-23-8-27-36-18-25-45-59-8-6 7-5 20-39-9-45 29Z"/>
+<path d="M487 165h151q-4-22-27-19-7-46-47-34-16 5-22 25-20-8-29 12-18-3-26 16Z"/>
+<path d="M89 196h79m409-19h36M49 413h52m482 35h55m-80 11h43" fill="none"/>
+</g>
+<use href="#spark" x="217" y="67"/><use href="#spark" x="608" y="226"/><use href="#spark" x="89" y="242"/>
+<use href="#cube" transform="translate(107 343) scale(.76)"/><use href="#cube" transform="translate(587 395) scale(.65)"/>
+<use href="#cube" transform="translate(185 465) scale(.39)"/><use href="#cube" transform="translate(501 486) scale(.35)"/>
+<path fill="url(#dots)" stroke="none" d="M78 364 337 243 647 384 365 542Z"/>
+<path fill="#8a6556" d="M82 291 352 156 622 291V346L568 373V402L514 429V411L460 438V476L406 503V482L352 509 298 482V457L244 430V449L190 422V387L136 360V371L82 344Z"/>
+<path fill="#554852" d="M352 426 622 291V346L568 373V402L514 429V411L460 438V476L406 503V482L352 509Z"/>
+<path fill="#bd906b" d="M82 291 352 426V509L298 482V457L244 430V449L190 422V387L136 360V371L82 344Z"/>
+<path fill="#885d4b" d="M136 320 190 346V387L136 360ZM244 372 298 399V457L244 430Z"/>
+<path fill="#71616a" d="M406 400 460 372V476L406 503ZM514 345 568 318V402L514 429Z"/>
+<path fill="#5caa68" d="M82 291 352 426 622 291V311L352 446 82 311Z"/>
+<path fill="#9fe28a" d="M82 291 352 156 622 291 352 426Z"/>
+<path fill="url(#tiles)" stroke-width="3" d="M82 291 352 156 622 291 352 426Z"/>
+<path fill="#ffe6a9" stroke="#b89663" stroke-width="2" d="M304 238 215 284 389 374 421 357 277 284 336 253Z"/>
+<path fill="#306d55" opacity=".44" stroke="none" d="M219 209 390 295 524 227 354 171Z"/>
+<use href="#pine" transform="translate(208 255) scale(.78)"/><use href="#pine" transform="translate(164 279) scale(.61)"/>
+<use href="#fort" transform="translate(354 234) scale(.64)"/>
+<use href="#pine" transform="translate(483 246) scale(.9)"/><use href="#pine" transform="translate(526 264) scale(.66)"/>
+<use href="#pine" transform="translate(245 353) scale(.72)"/><use href="#pine" transform="translate(208 338) scale(.47)"/>
+<g fill="#317248" opacity=".6" stroke="none"><ellipse cx="321" cy="340" rx="37" ry="13"/><ellipse cx="475" cy="332" rx="29" ry="10"/><ellipse cx="420" cy="368" rx="22" ry="9"/><ellipse cx="537" cy="301" rx="25" ry="10"/></g>
+<use href="#enemy" transform="translate(469 305)"/><use href="#enemy" transform="translate(531 279) scale(.8)"/><use href="#enemy" transform="translate(416 346) scale(.77)"/>
+<use href="#heroOrb" transform="translate(315 300) scale(.87)"/>
+<g fill="#ffed76"><path d="M342 294l35-8-5 10 11 8-37-2Z"/><circle cx="402" cy="295" r="6"/><circle cx="426" cy="295" r="5"/></g>
+<path d="M291 307l-31 3m29-13-19 1m31 20-17 4M468 264l-3-15m12 16 8-13" fill="none"/>
+<use href="#spark" transform="translate(355 370) scale(.77)"/>
+<g stroke-width="2" fill="none"><path d="M312 472l13 6m-7-11 14 7M210 408l9 4m-4-10 12 6M587 342l13-7M425 465l17-8"/></g>
+<use href="#spark" x="539" y="437"/><use href="#spark" x="126" y="418"/>
+</svg>
+</div></section>
+<section class="wrap block" id="about">
+<div class="eyebrow">GAME MODES</div><h2>게임 모드</h2>
+<div class="cards">
+<article class="card">
+<div class="mono">01 / SOLO</div>
+<h3>SURVIVAL</h3>
+<p>적의 포위망을 빠져나가며 무기를 모으세요. 같은 무기를 강화하고 패시브 능력을 조합해 보스전에 도전하세요.</p>
+<a class="link" href="#gallery" data-index="0">서바이벌 화면 보기 ↘</a>
+<svg viewBox="0 0 170 155" stroke="#171c26" stroke-width="3.5" stroke-linejoin="round" aria-hidden="true"><use href="#enemy" transform="translate(121 42) rotate(14) scale(.78)"/><use href="#heroOrb" x="74" y="92"/><use href="#spark" x="32" y="39"/><path d="m26 84 26-5m-31 23 31-7m-14 26 19-8" stroke-linecap="round"/></svg>
+</article>
+<article class="card">
+<div class="mono">02 / 1–4 PLAYERS</div>
+<h3>WARFARE RTS</h3>
+<p>내륙과 해상 중 전장을 골라 기지를 세우세요. 경제를 키우고 동맹을 맺거나 군대를 이끌어 영토를 넓히세요.</p>
+<a class="link" href="#gallery" data-index="3">워페어 화면 보기 ↘</a>
+<svg viewBox="0 0 175 165" stroke="#171c26" stroke-width="4.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#fort" transform="translate(86 141) scale(.41)"/></svg>
+</article>
+</div></section>
+<section class="dark block" id="gallery"><div class="wrap">
+<div class="eyebrow">SCREENSHOTS</div>
+<div class="row"><h2>플레이 화면</h2><div class="arrows"><span class="counter" aria-live="polite">01 / 05</span><button data-step="-1" aria-label="이전 화면"><svg><use href="#next"/></svg></button><button data-step="1" aria-label="다음 화면"><svg><use href="#next"/></svg></button></div></div>
+<div class="gallery">
+<button type="button" class="frame" aria-label="선택한 스크린샷 확대"><img src="images/스크린샷%202026-12-16%20120424.png" alt="서바이벌 전투"><span>↗ 크게 보기</span></button>
+<div class="thumbs" aria-label="게임 화면 선택">
+<button type="button" class="thumb" aria-pressed="true" aria-label="서바이벌 · 포위망 돌파"><img loading="lazy" src="images/스크린샷%202026-12-16%20120424.png" alt="서바이벌 · 포위망 돌파"><span>서바이벌 · 포위망 돌파</span></button>
+<button type="button" class="thumb" aria-pressed="false" aria-label="서바이벌 · 초반 전투"><img loading="lazy" src="images/스크린샷%202026-12-16%20120112.png" alt="서바이벌 · 초반 전투"><span>서바이벌 · 초반 전투</span></button>
+<button type="button" class="thumb" aria-pressed="false" aria-label="서바이벌 · 보스전"><img loading="lazy" src="images/스크린샷%202026-12-16%20120645.png" alt="서바이벌 · 보스전"><span>서바이벌 · 보스전</span></button>
+<button type="button" class="thumb" aria-pressed="false" aria-label="워페어 · 기지 방어"><img loading="lazy" src="images/스크린샷%202026-12-16%20120239.png" alt="워페어 · 기지 방어"><span>워페어 · 기지 방어</span></button>
+<button type="button" class="thumb" aria-pressed="false" aria-label="워페어 · 영토 정찰"><img loading="lazy" src="images/스크린샷%202026-12-16%20120225.png" alt="워페어 · 영토 정찰"><span>워페어 · 영토 정찰</span></button>
+</div></div></div></section>
+<dialog aria-label="스크린샷 확대"><img alt=""><div class="row"><strong aria-live="polite"></strong><div class="arrows"><button data-step="-1" aria-label="이전 화면"><svg><use href="#next"/></svg></button><button data-step="1" aria-label="다음 화면"><svg><use href="#next"/></svg></button><button class="close" aria-label="닫기">✕</button></div></div></dialog>
+<div class="wrap block bottom">
 <section id="updates">
-  <div class="section-label">HISTORY</div>
-  <h2 class="section-title">업데이트 기록</h2>
-  <p class="section-description">
-    게임의 새로운 소식을 확인하세요.
-  </p>
-
-  <div class="update-card">
-    <div class="update-version">VERSION 1.0.0</div>
-    <h3>GEOMETRY GAMES 최초 공개</h3>
-    <p>
-      첫 번째 버전 배포 및 공식 다운로드 페이지 공개.
-    </p>
-  </div>
+<div class="eyebrow">PATCH NOTES</div><h2>업데이트 기록</h2>
+<details open><summary><b>v1.1.1</b>온라인 조작과 AI 방어 개선</summary>
+<ul><li>호스트가 탈락한 뒤에도 2P의 이동 및 공격 명령이 전달됩니다.</li>
+<li>온라인 경기에서 P키로 메뉴를 열어도 게임은 계속됩니다.</li>
+<li>AI는 참호당 최대 두 부대를 배치합니다. 맵 생성과 이동 경로 계산도 개선했습니다.</li></ul></details>
+<details><summary><b>v1.1.0</b>게임 성능 개선</summary><p>플레이 중 발생하는 끊김을 줄였습니다.</p></details>
+<details><summary><b>v1.0.0</b>GEOMETRY GAMES 첫 출시</summary><p>Windows용 게임과 공식 다운로드 페이지를 공개했습니다.</p></details>
+<a class="link" href="https://github.com/26julius0103-spec/Geometry_Games_Download_Page/releases">GitHub에서 전체 릴리스 보기 ↗</a>
 </section>
-
-<section class="download-section" id="download">
-  <div class="section-label">START PLAYING</div>
-  <h2 class="section-title">READY TO PLAY?</h2>
-  <p>지금 바로 GEOMETRY GAMES를 시작하세요.</p>
-
-  <a class="button"
-     href="https://github.com/26julius0103-spec/Geometry_Games_Download_Page/releases/download/v1.0.0/GEOMETRY.GAMES.exe">
-     게임 다운로드 ↓
-  </a>
-</section>
-
+<section id="guide"><div class="eyebrow">QUICK GUIDE</div><h2>플레이 가이드</h2>
+<details open><summary>어떻게 시작하나요?</summary><p>Windows에서 GEOMETRY.GAMES.exe를 내려받아 실행하세요. 로비에서 1키로 서바이벌을, 2키로 Warfare를 선택할 수 있습니다. F11로 전체 화면을 전환하세요.</p></details>
+<details><summary>친구와 온라인으로 플레이하려면?</summary><p>Warfare에서 온라인 멀티플레이를 선택하세요. 한 명이 방을 만든 다음 6자리 코드를 친구에게 알려 주세요. 같은 중계 서버에서 최대 4명까지 참가할 수 있습니다.</p></details>
+<details><summary>호스트가 탈락해도 계속할 수 있나요?</summary><p>네. 호스트가 탈락한 뒤에도 남은 플레이어는 계속 싸울 수 있어요. 호스트가 게임 창을 닫으면 연결이 종료되므로 경기 종료까지 열어 두세요.</p></details>
+<details><summary>다운로드가 시작되지 않아요.</summary><p><a href="https://github.com/26julius0103-spec/Geometry_Games_Download_Page/releases/latest"><u>최신 릴리스</u></a>의 Assets 목록에서 GEOMETRY.GAMES.exe를 선택하세요.</p></details>
+</section></div>
+<section class="band" id="download"><div class="wrap row"><div><h2>전장에 뛰어드세요.</h2><p>Windows 64비트용 최신 버전</p></div><a class="btn" href="https://github.com/26julius0103-spec/Geometry_Games_Download_Page/releases/latest/download/GEOMETRY.GAMES.exe"><svg><use href="#win"/></svg>Windows 다운로드<svg class="end"><use href="#dl"/></svg></a></div></section>
 </main>
-
-<footer>
-  © 2026 GEOMETRY GAMES. All Rights Reserved.
-</footer>
-
-<div id="lightbox">
-  <img id="lightbox-image" src="" alt="확대된 게임 화면">
-</div>
-
+<footer class="wrap row"><a href="#top" class="logo"><svg><use href="#logo"/></svg>GEOMETRY GAMES</a><small>© 2026 GEOMETRY GAMES. All rights reserved.</small><a href="https://github.com/26julius0103-spec/Geometry_Games_Download_Page/releases/latest" class="link">최신 릴리스 ↗</a></footer>
 <script>
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightbox-image");
-
-document.querySelectorAll(".gallery img").forEach(image => {
-  image.addEventListener("click", () => {
-    lightboxImage.src = image.src;
-    lightbox.style.display = "flex";
-  });
+function fitTitles() {
+  for (const title of document.querySelectorAll('h1 b,.card h3')) {
+    const parent = title.parentElement;
+    const style = getComputedStyle(parent);
+    const width = parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const limit = width * (title.tagName === 'B' ? .95 : .75);
+    title.style.transform = 'scaleX(' + Math.min(1, limit / title.offsetWidth) + ')';
+    if (title.tagName === 'B') title.style.marginInline = (innerWidth <= 760 ? -Math.max(0, title.offsetWidth - limit) / 2 : 0) + 'px';
+  }
+}
+fitTitles();
+window.addEventListener('resize', fitTitles);
+const thumbs = [...document.querySelectorAll('.thumb')];
+const frame = document.querySelector('.frame');
+const dialog = document.querySelector('dialog');
+let current = 0;
+function select(index) {
+  current = (index + thumbs.length) % thumbs.length;
+  const image = thumbs[current].querySelector('img');
+  for (const target of [frame.querySelector('img'), dialog.querySelector('img')]) {
+    target.src = image.src;
+    target.alt = image.alt;
+  }
+  dialog.querySelector('strong').textContent = image.alt;
+  thumbs.forEach((button,i) => button.setAttribute('aria-pressed', String(i === current)));
+  document.querySelector('.counter').textContent =
+    String(current+1).padStart(2,'0') + ' / ' + String(thumbs.length).padStart(2,'0');
+}
+thumbs.forEach((button,i) => button.addEventListener('click', () => select(i)));
+document.querySelectorAll('[data-index]').forEach(a => a.addEventListener('click', () => select(Number(a.dataset.index))));
+document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => select(current + Number(b.dataset.step))));
+frame.addEventListener('click', () => dialog.showModal());
+dialog.querySelector('.close').onclick = () => dialog.close();
+dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+document.addEventListener('keydown', e => {
+  if (!dialog.open && !document.querySelector('#gallery').contains(e.target)) return;
+  if (e.key === 'ArrowLeft') select(current - 1);
+  if (e.key === 'ArrowRight') select(current + 1);
 });
-
-lightbox.addEventListener("click", () => {
-  lightbox.style.display = "none";
-});
+select(0);
 </script>
-
 </body>
 </html>
